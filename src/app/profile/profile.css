@@ -1,0 +1,7 @@
+.task-list{
+display:flex;
+justify-content: space-between;
+border-bottom: ipx solid #ccc;
+padding: 5px;
+width: 400px;
+}

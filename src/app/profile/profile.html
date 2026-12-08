@@ -1,0 +1,25 @@
+<p>profile works!</p>
+
+<h1 *ngIf="isLogin">Welcome</h1>
+<h1>To-do list</h1>
+<ul>
+    @for(task of tasks(); track task.id){
+        <li class="task-list">
+            <span>{{$index+1}}</span><span>{{task.title}}</span> 
+            <button>delete</button>
+        </li>
+    }
+</ul>
+<div>
+    <ul *ngFor="let user of users()">
+    <li>
+        {{user}}
+    </li>
+</ul>
+</div>
+
+<p [ngStyle]="{color:pColor}">Hello visitors</p>
+
+<h1>{{lastName}}</h1>
+
+

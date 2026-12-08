@@ -1,1 +1,71 @@
 <h1>Welcome to my website!</h1>
+<h2>{{title()}}</h2>
+
+<button (click)="callMe()">Click here</button>
+<br>
+<button (click)="counter()">Count +</button>
+<span>{{count}}</span>
+<br>
+<br>
+<input type="text" (input)="handleEvent($event.type)">
+<select name="" (change)="handleEvent($event.type)" id="">
+  <option value="1">car</option>
+  <option value="2">bike</option>
+  <option value="3">truck</option>
+</select>
+<input type="text" (blur)="handleEvent($event.type)">
+<input type="text" (focus)="handleEvent($event.type)">
+<div class="test1" (mouseenter)="handleEvent($event.type)">
+
+</div>
+<div class="test2" (mouseleave)="handleEvent($event.type)">
+
+</div>
+<button (click)="handleEvent2($event)">Click here</button>
+<div></div>
+<button disabled={{btnDisabled}}>Click here</button>
+<button [disabled]="btnDisabled">Click here</button>
+<button (click)="toggle()">Toggle</button>
+
+<h2>area : {{area()}}</h2>
+<h2>hight : {{hight()}}</h2>
+<button (click)="handleHight()">Update Hight</button>
+<button (click)="handleData()">Show users</button>
+<hr>
+<h3>Toggle</h3>
+<button (click)="toggleShow()">Toggle</button>
+@if(show()){
+  <button (click)="this.show.set(false)">Hide</button>
+}@else{
+  <button (click)="this.show.set(true)">Show</button>
+}
+<ul>
+  @for(user of users(); track user){
+    <li>{{user}}</li>
+  }
+</ul>
+<hr>
+@switch(status()){
+  @case('not started'){
+    <h1 style="color:black;">Not started</h1>
+  }
+  @case('started'){
+    <h1 style="color: orange;">Started</h1>
+  }
+  @case('completed'){
+    <h1 style="color: green;">Completed</h1>
+  }
+  @default{
+    <h1 style="color: red;">Error</h1>
+  }
+}
+
+<h2>{{lastName()}}</h2>
+<input type="text" [value]="lastName()" (input)="lastName.set($event.target.value)">
+
+<hr>
+<h2>{{uName}}</h2>
+<input type="text" [(ngModel)]="uName">
+
+<hr>
+<app-profile [lastName]="lastName()"></app-profile>
